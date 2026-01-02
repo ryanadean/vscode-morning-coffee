@@ -1,0 +1,10 @@
+.vscode/**
+src/**
+node_modules/**
+.gitignore
+biome.json
+tsconfig.json
+bun.lockb
+*.md
+!README.md
+docs/**

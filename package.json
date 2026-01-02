@@ -1,0 +1,73 @@
+{
+  "name": "morning-ritual",
+  "displayName": "Morning Ritual",
+  "description": "ADHD-friendly daily productivity system with task scheduling, pace tracking, and habit prompts",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "morningRitual.markDone",
+        "title": "Morning Ritual: Mark Current Task Done"
+      },
+      {
+        "command": "morningRitual.openToday",
+        "title": "Morning Ritual: Open Today's Plan"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "morning-ritual",
+          "title": "Morning Ritual",
+          "icon": "$(calendar)"
+        }
+      ]
+    },
+    "views": {
+      "morning-ritual": [
+        {
+          "type": "webview",
+          "id": "morningRitual.sidebar",
+          "name": "Today"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Morning Ritual",
+      "properties": {
+        "morningRitual.dataPath": {
+          "type": "string",
+          "default": "~/.morning-ritual",
+          "description": "Path to Morning Ritual data directory"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "bun build ./src/extension.ts --outdir ./out --target node --format cjs --external vscode --sourcemap=linked",
+    "watch": "bun build ./src/extension.ts --outdir ./out --target node --format cjs --external vscode --sourcemap=inline --watch",
+    "package": "vsce package",
+    "lint": "biome check src/",
+    "lint:fix": "biome check --write src/"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.3.0"
+  }
+}
