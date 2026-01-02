@@ -4,7 +4,6 @@
 
 import * as vscode from "vscode";
 import type { CurrentState, StateManager } from "../state";
-import type { Task } from "../types";
 import { getSidebarHtml } from "./getHtml";
 
 /**

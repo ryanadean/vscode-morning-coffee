@@ -27,16 +27,6 @@ function formatDuration(totalMinutes: number): string {
 }
 
 /**
- * Format a TimeOfDay as a readable time string (e.g., "2:30pm")
- */
-function formatTime(hour: number, minute: number): string {
-	const period = hour >= 12 ? "pm" : "am";
-	const displayHour = hour > 12 ? hour - 12 : hour === 0 ? 12 : hour;
-	const displayMinute = minute.toString().padStart(2, "0");
-	return `${displayHour}:${displayMinute}${period}`;
-}
-
-/**
  * Generate a progress bar HTML
  */
 function progressBar(current: number, total: number, showText = true): string {
@@ -282,7 +272,7 @@ function getFormattedDate(): string {
  * Generate the complete HTML for the sidebar webview
  */
 export function getSidebarHtml(
-	webview: vscode.Webview,
+	_webview: vscode.Webview,
 	state: CurrentState,
 	nonce: string,
 ): string {

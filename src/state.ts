@@ -104,7 +104,6 @@ export class StateManager implements vscode.Disposable {
 	 * Set up the file system watcher for today.md
 	 */
 	private setupFileWatcher(): void {
-		const fileUri = vscode.Uri.file(this.todayFilePath);
 		const pattern = new vscode.RelativePattern(
 			vscode.Uri.file(path.dirname(this.todayFilePath)),
 			path.basename(this.todayFilePath),

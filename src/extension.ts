@@ -1,27 +1,10 @@
-import * as os from "node:os";
-import * as path from "node:path";
 import * as vscode from "vscode";
 import { SidebarProvider } from "./sidebar/provider";
 import { StateManager } from "./state";
 import { StatusBarManager } from "./statusBar";
 
-/**
- * Get the data path from config, expanding ~ to home directory
- */
-function getDataPath(): string {
-	const config = vscode.workspace.getConfiguration("morningRitual");
-	const configPath = config.get<string>("dataPath", "~/.morning-ritual");
-	if (configPath.startsWith("~")) {
-		return path.join(os.homedir(), configPath.slice(1));
-	}
-	return configPath;
-}
-
 export function activate(context: vscode.ExtensionContext) {
 	console.log("Morning Ritual extension activated");
-
-	// Get data path from config
-	const dataPath = getDataPath();
 
 	// Initialize StateManager
 	const stateManager = new StateManager();
